@@ -104,7 +104,12 @@ def classify(language: str, code: int, output: str) -> str:
     if language == "python":
         if re.search(r"unittest\.loader\._FailedTest|ImportError while importing|^E\s+ModuleNotFoundError", output, re.M):
             return "error"
-        return "failed" if code == 1 else "error"
+        if code != 1:
+            return "error"
+        # unittest: "FAILED (errors=1)"; pytest: "1 error in" with no failures
+        if re.search(r"FAILED \((errors=\d+)\)", output) or (re.search(r"\d+ errors? in ", output) and not re.search(r"\d+ failed", output)):
+            return "error"
+        return "failed"
     if language == "java":
         if "COMPILATION ERROR" in output or "cannot find symbol" in output:
             return "error"
@@ -259,7 +264,7 @@ def run_osv(tree: Path, out_dir: Path, label: str) -> tuple[list[dict], float, s
 def finding_key(f: dict) -> tuple:
     loc = f["location"]
     if f["tool"] == "osv-scanner":
-        loc = loc.split(" (", 1)[0].rsplit("@", 1)[0] + "@" + loc.split(" (", 1)[0].rsplit("@", 1)[1]
+        loc = loc.split(" (", 1)[0].rsplit("@", 1)[0]
     return (f["tool"], f["id"], loc)
 
 
