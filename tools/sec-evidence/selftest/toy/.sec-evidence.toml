@@ -1,0 +1,8 @@
+language = "python"
+security_dir = "tests/security"
+characterization_dir = "tests/characterization"
+overlay = ["tests"]
+target_style = "files"
+security_cmd = "python3 -m unittest {targets}"
+characterization_cmd = "python3 -m unittest discover -s tests/characterization -t ."
+full_test_cmd = "python3 -m unittest discover -s tests -t ."

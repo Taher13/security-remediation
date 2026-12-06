@@ -1,0 +1,6 @@
+{
+  "correct-fix": {"exit": 0, "failing_gate": null},
+  "wrong-fix": {"exit": 1, "failing_gate": "Security tests fail on base, pass on head"},
+  "no-security-tests": {"exit": 1, "failing_gate": "PR adds or changes security tests"},
+  "breaks-behaviour": {"exit": 1, "failing_gate": "Characterization tests pass on base and head"}
+}
