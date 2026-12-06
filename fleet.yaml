@@ -1,0 +1,64 @@
+# Fictional fleet inventory for the security remediation demo.
+# Teams and channels are invented. All repos live under github.com/Taher13.
+services:
+  - name: charging-session-svc
+    repo: Taher13/charging-session-svc
+    language: go
+    framework: net/http + chi
+    owner: charging-platform
+    team: Charging Platform
+    contact: "#charging-platform"
+    has_tests: true
+    port: 8081
+  - name: warranty-claims-svc
+    repo: Taher13/warranty-claims-svc
+    language: java
+    framework: spring-boot
+    owner: warranty-systems
+    team: Warranty Systems
+    contact: "#warranty-systems"
+    has_tests: true
+    port: 8082
+  - name: diag-ingest-svc
+    repo: Taher13/diag-ingest-svc
+    language: python
+    framework: fastapi
+    owner: vehicle-diagnostics
+    team: Vehicle Diagnostics
+    contact: "#vehicle-diagnostics"
+    has_tests: true
+    port: 8083
+  - name: ota-campaign-api
+    repo: Taher13/ota-campaign-api
+    language: typescript
+    framework: express
+    owner: vehicle-software-delivery
+    team: Vehicle Software Delivery
+    contact: "#vehicle-software-delivery"
+    has_tests: true
+    port: 8084
+  - name: service-portal-bff
+    repo: Taher13/service-portal-bff
+    language: typescript
+    framework: fastify
+    owner: retail-service-experience
+    team: Retail & Service Experience
+    contact: "#retail-service-experience"
+    has_tests: true   # two smoke tests only
+    port: 8085
+  - name: fleet-reports-legacy
+    repo: Taher13/fleet-reports-legacy
+    language: python
+    framework: flask
+    owner: unknown
+    team: unknown
+    contact: "#product-security"   # escalation path while no owner is known
+    has_tests: false
+    port: 8086
+
+control:
+  name: security-remediation
+  repo: Taher13/security-remediation
+  owner: product-security
+  team: Product Security
+  contact: "#product-security"

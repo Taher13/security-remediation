@@ -1,0 +1,27 @@
+{
+  "repo_notes": [
+    {
+      "content": "Fictional control repo for a security remediation demo; all teams, services and data are synthetic. fleet.yaml lists every service repo (language, owning team, contact channel, has_tests; fleet-reports-legacy has owner: unknown). The remediation procedure is .agents/skills/remediate-finding/SKILL.md and the PR body template is templates/security-fix-pr.md. tools/sec-evidence/sec_evidence.py builds the evidence that a fix is safe (run by `make sec-evidence` in each service and by the reusable workflow .github/workflows/sec-evidence.yml on PRs labelled security-fix); its pinned scanner versions are in tools/sec-evidence/versions.env and its self-test is `make selftest`. scans/baseline/ holds Semgrep and OSV-Scanner SARIF for each service."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Fleet and owners",
+      "purpose": "Table of every service from fleet.yaml with language, framework, owning team, contact channel, port and whether tests exist; call out fleet-reports-legacy (owner unknown, no tests) and how its PRs are escalated.",
+      "page_notes": [{"content": "Source of truth is fleet.yaml; do not invent owners."}]
+    },
+    {
+      "title": "How a fix is proven safe",
+      "purpose": "Explain sec-evidence: base vs head worktrees, head tests overlaid on base code, the gates (security tests fail on base and pass on head, characterization tests pass on both, full suite passes on head, target finding gone, no new High/Critical scanner findings), failure vs error classification, the report and PR comment, pinned scanner versions, and the self-test that proves a wrong fix is rejected."
+    },
+    {
+      "title": "Remediation runbook",
+      "purpose": "Walk through the remediate-finding skill step by step for a code finding and for a dependency finding, including reproduction, the PR template, the security-fix label, and the draft-plus-escalation rule for unknown owners."
+    },
+    {
+      "title": "Severity and SLA policy (example)",
+      "purpose": "Present an example remediation SLA: Critical 7 days, High 30 days, Medium 90 days, Low best effort, measured from triage. State clearly that this is an example for the demo, not a real company policy.",
+      "page_notes": [{"content": "Example only: Critical 7 days, High 30 days. Not a real company policy."}]
+    }
+  ]
+}
