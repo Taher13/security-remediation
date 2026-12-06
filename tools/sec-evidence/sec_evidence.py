@@ -107,7 +107,7 @@ def classify(language: str, code: int, output: str) -> str:
         if code != 1:
             return "error"
         # unittest: "FAILED (errors=1)"; pytest: "1 error in" with no failures
-        if re.search(r"FAILED \((errors=\d+)\)", output) or (re.search(r"\d+ errors? in ", output) and not re.search(r"\d+ failed", output)):
+        if re.search(r"FAILED \((errors=\d+)\)", output) or (re.search(r"^=*\s*(\d+ \w+, )*\d+ errors? in [\d.]+s\b", output, re.M) and not re.search(r"^=*\s*(\d+ \w+, )*\d+ failed", output, re.M)):
             return "error"
         return "failed"
     if language == "java":
