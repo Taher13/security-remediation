@@ -173,6 +173,23 @@ def overlay(head_tree: Path, base_tree: Path, paths: list[str]) -> None:
             shutil.copy2(src, dst)
 
 
+SUPPORT_FILES = ("conftest.py", "__init__.py")
+
+
+def support_files(head_tree: Path, base_tree: Path, paths: list[str]) -> list[str]:
+    """Test fixtures in parent dirs (e.g. tests/conftest.py) that base lacks, such as in a repo with no tests yet."""
+    out = []
+    for rel in paths:
+        for parent in Path(rel).parents:
+            if str(parent) == ".":
+                break
+            for name in SUPPORT_FILES:
+                f = parent / name
+                if (head_tree / f).is_file() and not (base_tree / f).exists():
+                    out.append(str(f))
+    return sorted(set(out))
+
+
 # Scanners -----------------------------------------------------------------
 
 
@@ -331,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         for label, sha in (("base", base_sha), ("head", head_sha)):
             git(repo, "worktree", "add", "--detach", "-q", str(trees[label]), sha)
-        overlay(trees["head"], trees["base"], overlay_paths)
+        overlay(trees["head"], trees["base"], overlay_paths + support_files(trees["head"], trees["base"], overlay_paths))
         sec_targets = targets(cfg.get("target_style", "files"), ev.security_tests)
 
         def timed(label: str, fn):
