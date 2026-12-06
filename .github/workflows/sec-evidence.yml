@@ -33,11 +33,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Taher13/security-remediation
           ref: ${{ inputs.tool-ref }}
           path: .sec-evidence-tool
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
